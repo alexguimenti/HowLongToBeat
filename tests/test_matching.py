@@ -43,3 +43,9 @@ def test_exact_title_beats_sequel_on_right_platform():
     exact = c(name="Mega Man X", platforms=["Super Nintendo"], similarity=1.0)
     sequel = c(name="Mega Man X3", platforms=["Super Nintendo", "PlayStation"], similarity=0.95)
     assert pick_best([sequel, exact], "PS1", None) is exact
+
+
+def test_steam_rows_prefer_pc_release():
+    console = c(name="Gun", year=2005, platforms=["PlayStation 2", "Xbox"], main_count=50)
+    pc = c(name="Gun", year=2006, platforms=["PC"], main_count=5)
+    assert pick_best([console, pc], "Steam", None) is pc

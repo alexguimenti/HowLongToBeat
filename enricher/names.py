@@ -24,7 +24,7 @@ def search_variants(name: str) -> list[str]:
 
 
 def _comparable(name: str) -> str:
-    return " ".join(re.sub(r"[^0-9a-z]+", " ", clean_name(name).lower()).split())
+    return " ".join(re.sub(r"[^0-9a-z+]+", " ", clean_name(name).lower()).split())
 
 
 def similarity(a: str, b: str) -> float:

@@ -12,7 +12,7 @@ PLATFORM_MAP: dict[str, set[str]] = {
     "Game Gear": {"Sega Game Gear"}, "Sega Saturn": {"Sega Saturn"}, "Dreamcast": {"Dreamcast"},
     "PS1": {"PlayStation"}, "PlayStation": {"PlayStation"}, "PS2": {"PlayStation 2"},
     "PlayStation 2": {"PlayStation 2"}, "PS3": {"PlayStation 3"}, "PSP": {"PlayStation Portable"},
-    "Xbox Series": {"Xbox Series X/S"}, "PC": {"PC"}, "DOS": {"PC"}, "MSX": {"MSX"},
+    "Xbox Series": {"Xbox Series X/S"}, "PC": {"PC"}, "Steam": {"PC"}, "DOS": {"PC"}, "MSX": {"MSX"},
     "Arcade": {"Arcade"}, "MAME": {"Arcade"}, "Neo Geo": {"Neo Geo", "Arcade"},
     "Neo Geo Pocket": {"Neo Geo Pocket", "Neo Geo Pocket Color"},
     "PC Engine": {"TurboGrafx-16"}, "TurboGrafx-CD": {"TurboGrafx-CD"}, "3DO": {"3DO"},

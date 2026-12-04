@@ -24,3 +24,9 @@ def test_similarity_ignores_case_and_punctuation():
     assert similarity("ARMORED CORE VI FIRES OF RUBICON", "Armored Core VI: Fires of Rubicon") == 1.0
     assert similarity("DAVE THE DIVER", "Dave the Diver") == 1.0
     assert similarity("Ace Ventura", "Ace Ventura: The CD-Rom Game") < 0.85
+
+
+def test_similarity_keeps_plus_sign():  # live case: "Afterbirth" matched "Afterbirth+"
+    from enricher.names import similarity
+    assert similarity("The Binding of Isaac: Afterbirth", "The Binding of Isaac: Afterbirth+") < 1.0
+    assert similarity("The Binding of Isaac: Afterbirth+", "The Binding of Isaac: Afterbirth+") == 1.0
