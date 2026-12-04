@@ -1,87 +1,56 @@
 # HowLongToBeat & Genre Enricher
 
-<h1 align="center">
-<br>
-  <img src="https://cdn6.aptoide.com/imgs/2/f/9/2f90e2d8e2eee0e3acb085b2e1fe6c71_icon.png" alt="HowLongToBeat Data Enricher" width="120">
-<br>
-<br>
-Video Game Data Enricher
-</h1>
+Fills the empty **Year**, **Genre**, **Game Id**, **Time to Beat** and **Score** cells of `Games.xlsx`. The data comes from [HowLongToBeat](https://howlongtobeat.com) (time, year, score, id) and an OpenAI model (genre, from a fixed list of 22).
 
-<p align="center">An advanced Python tool that enriches your game collection CSV with data from <b>HowLongToBeat</b> and classifies genres using <b>OpenAI's GPT-4o-mini</b> with token-saving optimizations.</p>
+## Requirements
 
-<hr />
+- Windows with Microsoft Excel installed. The workbook is written through Excel itself, so the table, the Platform dropdown and the `Data` sheet formulas stay intact.
+- Python 3.10+ and: `pip install howlongtobeatpy openai python-dotenv openpyxl pywin32 pytest pytest-asyncio`
+- A `.env` file with `OPENAI_API_KEY=...` for genres. Without it the run still fills the HLTB columns and leaves Genre blank.
 
-## 🚀 Features
+## Usage
 
-- 🐍 **Python 3.10+** - Built with modern asynchronous logic.
-- ⚡ **Asyncio & Concurrency** - High-speed parallel processing using semaphores to respect API limits.
-- 🤖 **Smart AI Genre Classification** - Uses OpenAI's `gpt-4o-mini` to classify games into a curated list of 22 genres.
-- 💎 **Token Optimization (Cost-Saving)**:
-    - **Batching**: Sends up to 20 games in a single LLM prompt, reducing instruction overhead.
-    - **Caching**: Local in-memory cache to avoid redundant API calls for duplicate titles across different platforms.
-- 🌐 **HowLongToBeat Integration** - Fetches "Main Story" completion times, review scores, and unique HLTB Game IDs.
-- 🧹 **Auto-Cleanup**:
-    - **Deduplication**: Automatically removes duplicate entries based on Game Name and Platform.
-    - **Smart Skipping**: Automatically skips platforms like **Pico 8** for HLTB searches (as they aren't listed there), saving time and API calls.
-- 📊 **Cost Tracking** - Detailed report of token usage and estimated USD cost at the end of every run.
-- 🛡️ **Data Normalization**:
-    - Rounds "Time to Beat" to the nearest **0.25 increment** (e.g., 3.50, 4.25).
-    - Selective "Unknown" filling: Only rows being processed are normalized, preserving your original file structure for the rest.
+Close `Games.xlsx` in Excel first. The script refuses to run while the file is open.
 
-## 🛠️ Getting Started
+```bash
+python script.py --dry-run          # show what would be written; changes nothing
+python script.py                    # fill up to 300 rows that have blank cells
+python script.py --limit 0          # no limit
+python script.py --file Other.xlsx  # another workbook with the same layout
+```
 
-1. **Install Dependencies**:
-    ```bash
-    pip install asyncio howlongtobeatpy openai python-dotenv
-    ```
-2. **Setup API Key**:
-   Create a `.env` file in the project root:
-    ```env
-    OPENAI_API_KEY=your_api_key_here
-    ```
-3. **Prepare CSV**:
-   Ensure you have a `games.csv` file with at least a `Game` and `Platform` column.
+## What gets written
 
-## ⚙️ Configuration
+| Situation | Cells |
+|---|---|
+| Found on HLTB | Year, Game Id, Time to Beat (main story, rounded to 0.25 h), Score |
+| Confirmed not on HLTB, or platform `Pico 8` | `Unknown` |
+| Network error or HLTB rate limit | left **blank**, retried on the next run |
+| Cell already has a value (including `Unknown`) | never overwritten |
 
-The script is highly customizable via the `Config` class in `script.py`:
+To retry a game that ended up `Unknown`, clear its cells and run again.
 
-- `OVERWRITE_INPUT`: Update `games.csv` directly or create a new file.
-- `MAX_GAMES_TO_PROCESS`: Limit the number of games per run (perfect for managing API costs).
-- `MAX_CONCURRENT_GAMES`: Number of parallel workers (default: 5).
-- `SIMILARITY_THRESHOLD`: How strictly to match HLTB names (default: 0.85).
-- `GENRE_BATCH_SIZE`: How many games to send to AI at once (default: 20).
+## How it finds the right game
 
-## 📖 Usage
+- **Name cleanup:** ™/® marks and curly quotes are removed. If the full name finds nothing, the name is retried without an "... Edition" suffix or a trailing `(...)`.
+- **Similarity:** names are compared ignoring case and punctuation, with a threshold of 0.85.
+- **Same-name games:** when several results tie (e.g. *Resident Evil 4* 2005 vs. the 2023 remake), the one released on the row's platform wins, then the one closest to the row's Year.
+- **Aliases:** for games HLTB lists under another name, add an entry to `aliases.json`:
 
-1. Place your list in `games.csv`.
-2. Run the script:
-    ```bash
-    python script.py
-    ```
-3. The script will:
-    - Clean duplicate rows.
-    - Identify missing data.
-    - Process genres in cost-optimized batches.
-    - Fetch HLTB data asynchronously.
-    - Show an **OpenAI Cost Summary** once finished.
+  ```json
+  { "Inherit the Earth|DOS": "Inherit the Earth: Quest for the Orb" }
+  ```
 
-## 📋 CSV Structure
+## Rate limits
 
-The script works with the following columns:
+HLTB blocks for a few minutes after too many searches; each search costs the library about 4 requests. The script searches 2 games at a time and retries with backoff. After 5 failed searches in a row it stops calling HLTB for the rest of the run. Run it again a few minutes later and only the blank cells are retried.
 
-| Column | Description |
-| :--- | :--- |
-| **Game** | Title of the game (primary key) |
-| **Platform** | Game system (used for AI context) |
-| **Year** | Release year |
-| **Genre** | Curated genre from AI classification |
-| **Game Id** | Official HowLongToBeat ID |
-| **Time to Beat** | Completion time (rounded to 0.25) |
-| **Score** | Community score (0-100) |
-| **Status** | Your personal status (e.g., Backlog, Beaten) |
+## Files
 
-<hr />
-
-<p align="center"><i>Made with ❤️ by Antigravity</i></p>
+| File | Purpose |
+|---|---|
+| `script.py` | Command line entry point |
+| `enricher/` | Name cleanup, HLTB matching and lookup, genres, cache, workbook I/O, pipeline |
+| `game_data_cache.json` | Local cache: genres by name, HLTB data by name + platform |
+| `aliases.json` | Optional manual search names |
+| `tests/` | `pytest` suite. The Excel test runs on a copy of `Games.xlsx` and is skipped without Excel |
