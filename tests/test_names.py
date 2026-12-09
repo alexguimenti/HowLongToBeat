@@ -30,3 +30,8 @@ def test_similarity_keeps_plus_sign():  # live case: "Afterbirth" matched "After
     from enricher.names import similarity
     assert similarity("The Binding of Isaac: Afterbirth", "The Binding of Isaac: Afterbirth+") < 1.0
     assert similarity("The Binding of Isaac: Afterbirth+", "The Binding of Isaac: Afterbirth+") == 1.0
+
+
+def test_similarity_ignores_accents():   # live case: "Pokemon Yellow" vs HLTB "Pokémon Yellow"
+    from enricher.names import similarity
+    assert similarity("Pokemon Yellow", "Pokémon Yellow") == 1.0

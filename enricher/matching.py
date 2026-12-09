@@ -36,6 +36,8 @@ class Candidate:
     platforms: list[str] = field(default_factory=list)
     similarity: float = 0.0
     main_count: int = 0
+    main_extra: float = 0.0
+    all_styles: float = 0.0
 
     @classmethod
     def from_entry(cls, entry: Any) -> "Candidate":
@@ -50,6 +52,8 @@ class Candidate:
             platforms=list(entry.profile_platforms or []),
             similarity=float(entry.similarity or 0),
             main_count=_int(raw.get("comp_main_count")),
+            main_extra=float(getattr(entry, "main_extra", 0) or 0),
+            all_styles=float(getattr(entry, "all_styles", 0) or 0),
         )
 
 

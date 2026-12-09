@@ -120,3 +120,36 @@ async def test_success_resets_breaker():
 def test_defaults_are_gentle():
     c = HltbClient(search=lambda q: None)
     assert (c._semaphore._value, c._retries, c._backoff, c._max_errors) == (2, 3, 5.0, 5)
+
+
+async def test_alias_list_entry_scores_alone():   # live case: HLTB keeps alternative names as "A, B"
+    e = Entry("The Walking Dead - A Telltale Games Series")
+    e.game_alias = "The Walking Dead: The Complete First Season, The Walking Dead: Season 1"
+    s, _ = fake({"The Walking Dead: Season 1": [[e]]})
+    out = await HltbClient(search=s, backoff=0).lookup("The Walking Dead: Season 1", "PC", None)
+    assert out.status is Status.FOUND and out.candidate.similarity == 1.0
+
+
+async def test_unique_subtitled_title_is_accepted():   # live case: "Landstalker" -> "Landstalker: The Treasures of King Nole"
+    s, _ = fake({"Landstalker": [[Entry("Landstalker: The Treasures of King Nole", sim=0.4), Entry("Land of Illusion", sim=0.5)]]})
+    out = await HltbClient(search=s, backoff=0).lookup("Landstalker", "Mega Drive", None)
+    assert out.status is Status.FOUND and out.candidate.name == "Landstalker: The Treasures of King Nole"
+
+
+async def test_two_subtitled_titles_are_ambiguous():   # live case: "Dark Fall" has "The Journal" and "Lost Souls"
+    s, _ = fake({"Dark Fall": [[Entry("Dark Fall: The Journal"), Entry("Dark Fall: Lost Souls")]]})
+    out = await HltbClient(search=s, backoff=0).lookup("Dark Fall", "PC", None)
+    assert out.status is Status.NOT_FOUND
+
+
+async def test_hltb_platform_suffix_is_ignored():   # live case: "Sparkster" -> "Sparkster (SNES)", not the Genesis sequel
+    s, _ = fake({"Sparkster": [[Entry("Sparkster (SNES)"), Entry("Sparkster: Rocket Knight Adventures 2")]]})
+    out = await HltbClient(search=s, backoff=0).lookup("Sparkster", "SNES", None)
+    assert out.candidate.name == "Sparkster (SNES)"
+
+
+async def test_alias_key_ignores_case_and_spaces():   # live case: sheet name had a trailing space
+    s, calls = fake({"Ultima: Runes of Virtue": [[Entry("Ultima: Runes of Virtue")]]})
+    client = HltbClient(search=s, backoff=0, aliases={"ultima runes of virtues |game boy": "Ultima: Runes of Virtue"})
+    out = await client.lookup("Ultima Runes of Virtues", "Game Boy", None)
+    assert out.status is Status.FOUND and calls[0] == "Ultima: Runes of Virtue"

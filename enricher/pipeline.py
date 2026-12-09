@@ -4,7 +4,8 @@ import json
 import os
 from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from datetime import date
+from typing import Any, Awaitable, Callable, Optional
 
 from enricher.cache import Cache
 from enricher.hltb import HltbClient, HltbOutcome, Status
@@ -15,6 +16,9 @@ HLTB_FIELDS = ["Year", "Game Id", "Time to Beat", "Score"]
 _ATTR = {"Year": "year", "Genre": "genre", "Game Id": "game_id", "Time to Beat": "ttb", "Score": "score"}
 UNKNOWN = "Unknown"
 PRICE_PROMPT_1M, PRICE_COMPLETION_1M = 0.15, 0.60  # gpt-4o-mini, USD per 1M tokens
+# A game HLTB does not list stays blank (retried at most once a day) until it has been missed this many
+# times over at least this many days; only then its remaining HLTB cells become Unknown.
+MISS_LIMIT, GIVE_UP_DAYS = 3, 30
 
 
 def _blank(r: GameRow, column: str) -> bool:
@@ -49,7 +53,8 @@ def hltb_values(outcome: Optional[HltbOutcome]) -> dict[str, Any]:
     return {
         "Year": c.year or UNKNOWN,
         "Game Id": c.game_id or UNKNOWN,
-        "Time to Beat": _quarter_hours(c.main_story),
+        # some entries only have Main + Extras or the all-styles average
+        "Time to Beat": _quarter_hours(c.main_story or c.main_extra or c.all_styles),
         "Score": c.review_score or UNKNOWN,
     }
 
@@ -78,6 +83,9 @@ class RunSummary:
     skipped_platform: int = 0
     errors: int = 0
     from_cache: int = 0
+    deferred: int = 0          # not found earlier today: not searched again this run
+    igdb_found: int = 0
+    rate_limited: bool = False
     genre_filled: int = 0
     genre_errors: int = 0
     rows_written: int = 0
@@ -134,8 +142,39 @@ async def _classify(rows: list[GameRow], cache: Cache, genres, summary: RunSumma
     return result
 
 
+def _default_igdb():
+    from enricher.igdb import IgdbClient
+    return IgdbClient.from_env()
+
+
+def _given_up(miss: dict, today: date) -> bool:
+    return miss["count"] >= MISS_LIMIT and (today - date.fromisoformat(miss["first"])).days >= GIVE_UP_DAYS
+
+
+def _igdb_values(found: dict) -> dict[str, Any]:
+    values = {c: found[c] for c in ("Year", "Score") if found.get(c)}
+    if found.get("Time to Beat"):
+        values["Time to Beat"] = _quarter_hours(found["Time to Beat"])
+    return values
+
+
+async def run_rounds(once: Callable[[], Awaitable[RunSummary]], rounds: int, wait: float,
+                     sleep: Callable[[float], Awaitable[Any]] = asyncio.sleep) -> list[RunSummary]:
+    """Runs once(); while HLTB was rate limiting, waits and runs again, up to `rounds` runs in total."""
+    results = []
+    for i in range(max(1, rounds)):
+        results.append(await once())
+        if not results[-1].rate_limited or i == rounds - 1:
+            break
+        print(f"\nWaiting {wait / 60:g} min for HLTB to stop rate limiting (run {i + 2} of {rounds} next)...")
+        await sleep(wait)
+    return results
+
+
 async def run(path: str, limit: Optional[int], dry_run: bool, hltb=None, genres="default",
-              cache_path: Optional[str] = None, aliases_path: Optional[str] = None) -> RunSummary:
+              cache_path: Optional[str] = None, aliases_path: Optional[str] = None,
+              igdb="default", today: Optional[date] = None) -> RunSummary:
+    today = today or date.today()
     folder = os.path.dirname(os.path.abspath(path))
     assert_not_locked(path)  # before any network call
     rows = read_games(path)
@@ -156,20 +195,41 @@ async def run(path: str, limit: Optional[int], dry_run: bool, hltb=None, genres=
         hltb = HltbClient(aliases=_load_aliases(aliases_path or os.path.join(folder, "aliases.json")))
     if genres == "default":
         genres = _default_genres()
+    if igdb == "default":
+        igdb = _default_igdb()
 
     try:
         genre_by_row = await _classify([r for r in queue if needs_genre(r)], cache, genres, summary)
 
         hltb_rows = [r for r in queue if needs_hltb(r)]
         cached = {r.row: cache.get_hltb(r.game, r.platform) for r in hltb_rows}
-        to_fetch = [r for r in hltb_rows if cached[r.row] is None]
-        summary.from_cache = len(hltb_rows) - len(to_fetch)
+        uncached = [r for r in hltb_rows if cached[r.row] is None]
+        summary.from_cache = len(hltb_rows) - len(uncached)
+        missed_today = {r.row for r in uncached
+                        if (cache.get_miss(r.game, r.platform) or {}).get("last") == today.isoformat()}
+        summary.deferred = len(missed_today)
+        to_fetch = [r for r in uncached if r.row not in missed_today]
+        computed: dict[int, dict] = {}   # values decided here for not-found rows (IGDB and/or Unknown)
 
         async def fetch(i: int, r: GameRow) -> HltbOutcome:
             out = await hltb.lookup(r.game, r.platform, _year_hint(r))
+            label = out.candidate.name if out.candidate else out.error
             if out.status is Status.FOUND:
                 cache.set_hltb(r.game, r.platform, hltb_values(out))  # now, so Ctrl+C later keeps it
-            label = out.candidate.name if out.candidate else out.error
+                cache.clear_miss(r.game, r.platform)
+            elif out.status is Status.NOT_FOUND:
+                # a dry run must not count a miss, or the real run today would skip the game
+                miss = (cache.next_miss if dry_run else cache.record_miss)(r.game, r.platform, today)
+                values = {}
+                found = await igdb.lookup(r.game, r.platform, _year_hint(r)) if igdb is not None else None
+                if found:
+                    values = _igdb_values(found)
+                    summary.igdb_found += 1
+                    label = f"on IGDB as {found.get('name')}"
+                if _given_up(miss, today):
+                    values = {c: values.get(c, UNKNOWN) for c in HLTB_FIELDS}
+                    label = (label or "") + " (gave up on HLTB: Unknown)"
+                computed[r.row] = values
             print(f"[{i}/{len(to_fetch)}] {r.game} ({r.platform}): {out.status.value} {label or ''}".rstrip())
             return out
 
@@ -189,11 +249,13 @@ async def run(path: str, limit: Optional[int], dry_run: bool, hltb=None, genres=
         cache.save()  # also on Ctrl+C / cancellation, so the next run does not repeat finished lookups
 
     for r in queue:
-        values = cell_values(r, outcomes.get(r.row), genre_by_row.get(r.row), cached.get(r.row))
+        precomputed = cached.get(r.row) if cached.get(r.row) is not None else computed.get(r.row)
+        values = cell_values(r, outcomes.get(r.row), genre_by_row.get(r.row), precomputed)
         if values:
             summary.updates.append(RowUpdate(r.row, r.game, r.platform, values))
 
-    if getattr(hltb, "tripped", False):
+    summary.rate_limited = bool(getattr(hltb, "tripped", False))
+    if summary.rate_limited:
         print("HLTB started rate limiting, so the remaining lookups were skipped. Run again in a few minutes;"
               " only the blank cells are retried.")
     if dry_run:

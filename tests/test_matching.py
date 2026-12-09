@@ -49,3 +49,11 @@ def test_steam_rows_prefer_pc_release():
     console = c(name="Gun", year=2005, platforms=["PlayStation 2", "Xbox"], main_count=50)
     pc = c(name="Gun", year=2006, platforms=["PC"], main_count=5)
     assert pick_best([console, pc], "Steam", None) is pc
+
+
+def test_from_entry_reads_other_times():
+    class E:
+        game_name, game_id, release_world, main_story, main_extra, all_styles = "G", 1, 2000, 0, 9.5, 8.0
+        review_score, profile_platforms, similarity, json_content = 0, [], 1.0, {}
+    cand = Candidate.from_entry(E())
+    assert (cand.main_extra, cand.all_styles) == (9.5, 8.0)

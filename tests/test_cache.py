@@ -32,3 +32,16 @@ def test_corrupt_file_starts_empty(tmp_path):
 
 def test_missing_file_starts_empty(tmp_path):
     assert Cache(str(tmp_path / "none.json")).get_genre("Zoop") is None
+
+
+def test_miss_tracking_roundtrip(tmp_path):
+    from datetime import date
+    p = tmp_path / "c.json"
+    c = Cache(str(p))
+    c.record_miss("Cecilia", "Steam", date(2026, 12, 1))
+    c.record_miss("Cecilia", "Steam", date(2026, 12, 5))
+    c.save()
+    again = Cache(str(p))
+    assert again.get_miss("Cecilia", "Steam") == {"count": 2, "first": "2026-12-01", "last": "2026-12-05"}
+    again.clear_miss("Cecilia", "Steam")
+    assert again.get_miss("Cecilia", "Steam") is None

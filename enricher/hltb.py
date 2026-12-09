@@ -5,9 +5,13 @@ from enum import Enum
 from typing import Awaitable, Callable, Optional
 
 from enricher.matching import Candidate, pick_best
-from enricher.names import search_variants, similarity
+from enricher.names import clean_name, is_subtitled, search_variants, similarity, strip_parenthetical
 
 SKIPPED_PLATFORMS = {"pico 8"}  # not listed on HLTB
+
+
+def _alias_key(name: str, platform: str) -> str:
+    return f"{clean_name(name).lower()}|{(platform or '').strip().lower()}"
 
 
 class Status(Enum):
@@ -34,7 +38,7 @@ class HltbClient:
             # 0.0: keep every result; the library filters with a case-sensitive score, we re-score below
             search = HowLongToBeat(0.0).async_search
         self._search = search
-        self._aliases = aliases or {}
+        self._aliases = {_alias_key(*k.rsplit("|", 1)): v for k, v in (aliases or {}).items() if "|" in k}
         self._semaphore = asyncio.Semaphore(concurrency)
         self._retries = retries
         self._backoff = backoff
@@ -71,7 +75,7 @@ class HltbClient:
         if (platform or "").strip().lower() in SKIPPED_PLATFORMS:
             return HltbOutcome(Status.SKIPPED)
         queries = search_variants(name)
-        alias = self._aliases.get(f"{name}|{platform}")
+        alias = self._aliases.get(_alias_key(name, platform))
         if alias:
             queries = [alias] + [q for q in queries if q != alias]
         error = ""
@@ -84,9 +88,15 @@ class HltbClient:
             cands = []
             for r in results:
                 cand = Candidate.from_entry(r)
-                cand.similarity = max(similarity(query, cand.name), similarity(query, getattr(r, "game_alias", "") or ""))
+                # HLTB keeps alternative names as one comma-separated string: score each one on its own
+                names = [cand.name, strip_parenthetical(cand.name)] + (getattr(r, "game_alias", "") or "").split(",")
+                cand.similarity = max(similarity(query, n) for n in names if n.strip())
                 cands.append(cand)
             best = pick_best(cands, platform, year, self._threshold)
             if best:
                 return HltbOutcome(Status.FOUND, best)
+            # the row has the short title and HLTB adds a subtitle: accept it only when there is exactly one
+            subtitled = [c for c in cands if is_subtitled(query, c.name)]
+            if len(subtitled) == 1:
+                return HltbOutcome(Status.FOUND, subtitled[0])
         return HltbOutcome(Status.ERROR, error=error) if error else HltbOutcome(Status.NOT_FOUND)

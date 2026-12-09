@@ -156,3 +156,114 @@ async def test_interrupt_keeps_lookups_already_finished(monkeypatch, tmp_path):
         await run(str(book), limit=None, dry_run=False, hltb=HalfThenCancel(), genres=FakeGenres())
     saved = json.loads((tmp_path / "game_data_cache.json").read_text(encoding="utf-8"))["hltb"]
     assert saved["aaa|snes"]["Year"] == 1993
+
+
+# --- retries, time fallback, IGDB, rate-limit rounds ---------------------
+
+from datetime import date, timedelta
+
+
+def test_time_falls_back_to_main_extra_then_all_styles():
+    v = cell_values(row(), HltbOutcome(Status.FOUND, cand(main_story=0.0, main_extra=9.6, all_styles=8.0)), None)
+    assert v["Time to Beat"] == 9.5
+    v = cell_values(row(), HltbOutcome(Status.FOUND, cand(main_story=0.0, main_extra=0.0, all_styles=8.1)), None)
+    assert v["Time to Beat"] == 8.0
+
+
+async def test_not_found_stays_blank_until_given_up(monkeypatch, tmp_path):
+    book = tmp_path / "Games.xlsx"
+    make_book(book, [["Cecilia", "Steam", None, "Action", None, None, None, "Backlog"]])
+    monkeypatch.setattr(pipeline, "write_updates", lambda *a, **k: (0, []))
+    nf = HltbOutcome(Status.NOT_FOUND)
+    d0 = date(2026, 12, 1)
+    first = await run(str(book), None, False, hltb=FakeHltb(nf), genres=FakeGenres(), igdb=None, today=d0)
+    assert first.not_found == 1 and first.updates == []
+    again = FakeHltb(nf)
+    same_day = await run(str(book), None, False, hltb=again, genres=FakeGenres(), igdb=None, today=d0)
+    assert again.calls == [] and same_day.deferred == 1           # searched once a day at most
+    await run(str(book), None, False, hltb=FakeHltb(nf), genres=FakeGenres(), igdb=None, today=d0 + timedelta(1))
+    early = await run(str(book), None, False, hltb=FakeHltb(nf), genres=FakeGenres(), igdb=None, today=d0 + timedelta(2))
+    assert early.updates == []                                     # 3 misses but under 30 days
+    late = await run(str(book), None, False, hltb=FakeHltb(nf), genres=FakeGenres(), igdb=None, today=d0 + timedelta(30))
+    assert late.updates[0].values == {k: "Unknown" for k in ["Year", "Game Id", "Time to Beat", "Score"]}
+
+
+async def test_found_clears_miss_history(monkeypatch, tmp_path):
+    book = tmp_path / "Games.xlsx"
+    make_book(book, [["Zoop", "SNES", None, "Puzzle", None, None, None, "Backlog"]])
+    monkeypatch.setattr(pipeline, "write_updates", lambda *a, **k: (0, []))
+    await run(str(book), None, True, hltb=FakeHltb(HltbOutcome(Status.NOT_FOUND)), genres=FakeGenres(), igdb=None,
+              today=date(2026, 12, 1))
+    await run(str(book), None, True, hltb=FakeHltb(HltbOutcome(Status.FOUND, cand(year=1995))), genres=FakeGenres(),
+              igdb=None, today=date(2026, 12, 2))
+    saved = json.loads((tmp_path / "game_data_cache.json").read_text(encoding="utf-8"))
+    assert "zoop|snes" not in saved.get("miss", {})
+
+
+async def test_skipped_platform_still_unknown_at_once(monkeypatch, tmp_path):
+    book = tmp_path / "Games.xlsx"
+    make_book(book, [["Porklike", "Pico 8", None, "RPG", None, None, None, "Backlog"]])
+    monkeypatch.setattr(pipeline, "write_updates", lambda *a, **k: (0, []))
+    s = await run(str(book), None, True, hltb=FakeHltb(HltbOutcome(Status.SKIPPED)), genres=FakeGenres(), igdb=None)
+    assert s.updates[0].values["Game Id"] == "Unknown"
+
+
+class FakeIgdb:
+    def __init__(self, result):
+        self.result, self.calls = result, []
+
+    async def lookup(self, name, platform, year):
+        self.calls.append(name)
+        return self.result
+
+
+async def test_igdb_fills_what_hltb_misses_and_leaves_game_id_blank(monkeypatch, tmp_path):
+    book = tmp_path / "Games.xlsx"
+    make_book(book, [["Skelost", "Game Boy Color", None, "RPG", None, None, None, "Backlog"]])
+    monkeypatch.setattr(pipeline, "write_updates", lambda *a, **k: (0, []))
+    igdb = FakeIgdb({"name": "Skelost", "Year": 2023, "Score": 81, "Time to Beat": 2.3})
+    s = await run(str(book), None, True, hltb=FakeHltb(HltbOutcome(Status.NOT_FOUND)), genres=FakeGenres(), igdb=igdb)
+    assert igdb.calls == ["Skelost"] and s.igdb_found == 1
+    assert s.updates[0].values == {"Year": 2023, "Time to Beat": 2.25, "Score": 81}
+
+
+async def test_igdb_not_called_when_hltb_finds(monkeypatch, tmp_path):
+    book = tmp_path / "Games.xlsx"
+    make_book(book, [["Zoop", "SNES", None, "Puzzle", None, None, None, "Backlog"]])
+    monkeypatch.setattr(pipeline, "write_updates", lambda *a, **k: (0, []))
+    igdb = FakeIgdb({"Year": 1})
+    await run(str(book), None, True, hltb=FakeHltb(HltbOutcome(Status.FOUND, cand())), genres=FakeGenres(), igdb=igdb)
+    assert igdb.calls == []
+
+
+async def test_rounds_wait_and_rerun_while_rate_limited():
+    summaries = [pipeline.RunSummary(rate_limited=True), pipeline.RunSummary(rate_limited=True), pipeline.RunSummary()]
+    waits = []
+
+    async def once():
+        return summaries.pop(0)
+
+    async def sleep(s):
+        waits.append(s)
+    result = await pipeline.run_rounds(once, rounds=5, wait=300, sleep=sleep)
+    assert waits == [300, 300] and not result[-1].rate_limited and len(result) == 3
+
+
+async def test_rounds_stop_at_limit():
+    async def once():
+        return pipeline.RunSummary(rate_limited=True)
+
+    async def sleep(s):
+        pass
+    assert len(await pipeline.run_rounds(once, rounds=3, wait=1, sleep=sleep)) == 3
+
+
+async def test_dry_run_does_not_count_a_miss(monkeypatch, tmp_path):   # review finding
+    book = tmp_path / "Games.xlsx"
+    make_book(book, [["Cecilia", "Steam", None, "Action", None, None, None, "Backlog"]])
+    monkeypatch.setattr(pipeline, "write_updates", lambda *a, **k: (0, []))
+    d = date(2026, 12, 1)
+    await run(str(book), None, True, hltb=FakeHltb(HltbOutcome(Status.NOT_FOUND)), genres=FakeGenres(), igdb=None, today=d)
+    real = FakeHltb(HltbOutcome(Status.NOT_FOUND))
+    await run(str(book), None, False, hltb=real, genres=FakeGenres(), igdb=None, today=d)
+    assert real.calls == ["Cecilia"]
