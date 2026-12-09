@@ -591,7 +591,204 @@
     "phantasy star iv": "RPG",
     "vectorman": "Action Platformer",
     "shining force ii": "Strategy",
-    "mickey mania: the timeless adventures of mickey mouse": "Platformer"
+    "mickey mania: the timeless adventures of mickey mouse": "Platformer",
+    "9 years of shadows": "Metroidvania",
+    "a robot named fight!": "Metroidvania",
+    "abathor": "Action Platformer",
+    "aeterna lucis": "Metroidvania",
+    "akatori": "Metroidvania",
+    "antichamber": "Puzzle",
+    "arcade archives vs. super mario bros.": "Platformer",
+    "armored core vi fires of rubicon": "Action",
+    "astalon: tears of the earth": "Metroidvania",
+    "baldur's gate ii: enhanced edition": "RPG",
+    "berserk boy": "Action Platformer",
+    "bioshock 2": "Shooter",
+    "bioshock infinite": "Shooter",
+    "blazing chrome": "Run and Gun",
+    "caesar 3": "Strategy",
+    "castlevania: belmont's curse": "Metroidvania",
+    "catan - console edition": "Strategy",
+    "cecilia": "Action Adventure",
+    "celeste": "Platformer",
+    "chained echoes": "RPG",
+    "chronos: before the ashes": "Action RPG",
+    "clair obscur: expedition 33": "RPG",
+    "clubhouse games: 51 worldwide classics": "Mini-game",
+    "code vein": "Action RPG",
+    "crash team racing nitro-fueled": "Racing",
+    "crimson desert": "Action RPG",
+    "crosscode": "Action RPG",
+    "crow country": "Survival Horror",
+    "cult of the lamb": "Action",
+    "cuphead": "Run and Gun",
+    "cyber shadow": "Action Platformer",
+    "dark souls: remastered": "Action RPG",
+    "dave the diver": "Adventure",
+    "dead cells": "Metroidvania",
+    "dead rising": "Action",
+    "dewdrop dynasty": "Metroidvania",
+    "divinum": "Metroidvania",
+    "donkey kong country returns hd": "Platformer",
+    "donpachi": "Shoot 'em up",
+    "double dragon gaiden: rise of the dragons": "Beat 'em up",
+    "draco and the seven scales": "Metroidvania",
+    "dredge": "Adventure",
+    "ea sports fc 27": "Sports",
+    "easy delivery co.": "Adventure",
+    "echo weaver": "Metroidvania",
+    "enslaved: odyssey to the west": "Action Adventure",
+    "fallen tear: the ascension": "Metroidvania",
+    "fallout: new vegas": "RPG",
+    "fatal claw": "Metroidvania",
+    "fight'n rage": "Beat 'em up",
+    "final vendetta": "Beat 'em up",
+    "freedom planet": "Platformer",
+    "freedom planet 2": "Platformer",
+    "gal guardians: demon purge": "Action Platformer",
+    "ghosts 'n goblins resurrection": "Action Platformer",
+    "grand theft auto vi": "Action Adventure",
+    "gravity circuit": "Action Platformer",
+    "grime ii": "Metroidvania",
+    "gun": "Action Adventure",
+    "hades": "Action",
+    "hades ii": "Action",
+    "her story": "Adventure",
+    "hollow knight": "Metroidvania",
+    "hollow knight: silksong": "Metroidvania",
+    "huntdown": "Run and Gun",
+    "hyrule warriors: definitive edition": "Action",
+    "inmost": "Puzzle Platformer",
+    "into the breach": "Strategy",
+    "islets": "Metroidvania",
+    "jurassic park: survival": "Survival Horror",
+    "just cause 4": "Action Adventure",
+    "katamari damacy reroll": "Action",
+    "kirby and the forgotten land": "Platformer",
+    "kirby's return to dream land deluxe": "Platformer",
+    "kotama and academy citadel": "Metroidvania",
+    "little nightmares": "Puzzle Platformer",
+    "lords of the fallen": "Action RPG",
+    "luigi's mansion 2 hd": "Action Adventure",
+    "luigi's mansion 3": "Action Adventure",
+    "lunacid": "Action RPG",
+    "mad max": "Action Adventure",
+    "magical blush": "Metroidvania",
+    "maquette": "Puzzle",
+    "mario kart 8 deluxe": "Racing",
+    "mario party superstars": "Mini-game",
+    "mega man x legacy collection": "Action Platformer",
+    "metroid dread": "Metroidvania",
+    "metroid prime remastered": "Action Adventure",
+    "mina the hollower": "Action Adventure",
+    "mio: memories in orbit": "Metroidvania",
+    "mo:astray": "Puzzle Platformer",
+    "monomon": "Metroidvania",
+    "monster boy and the cursed kingdom": "Metroidvania",
+    "monster hunter rise": "Action RPG",
+    "moon: remix rpg adventure": "Adventure",
+    "mortal kombat 1": "Fighting",
+    "necrosphere": "Puzzle Platformer",
+    "neo drift out: new technology": "Racing",
+    "never grave: the witch and the curse": "Metroidvania",
+    "no, i'm not a human": "Survival Horror",
+    "nocturnal 2": "Metroidvania",
+    "nubby's number factory": "Pinball",
+    "nuclear throne": "Shooter",
+    "odallus: the dark call": "Metroidvania",
+    "oneshot": "Adventure",
+    "onimusha 3: demon siege": "Action",
+    "outer wilds": "Adventure",
+    "pikmin": "Strategy",
+    "pikmin 2": "Strategy",
+    "pikmin 3 deluxe": "Strategy",
+    "pikmin 4": "Strategy",
+    "plants vs. zombies: replanted": "Strategy",
+    "pokémon brilliant diamond": "RPG",
+    "pokémon legends: arceus": "RPG",
+    "pokémon legends: z-a": "Action RPG",
+    "pokémon mystery dungeon: rescue team dx": "RPG",
+    "pokémon scarlet": "RPG",
+    "pokémon shield": "RPG",
+    "pokémon shining pearl": "RPG",
+    "pokémon sword": "RPG",
+    "pokémon violet": "RPG",
+    "pokémon: let's go, eevee!": "RPG",
+    "pokémon: let's go, pikachu!": "RPG",
+    "poly bridge 2": "Puzzle",
+    "prince of persia the lost crown": "Metroidvania",
+    "quackshot starring donald duck": "Platformer",
+    "raider kid and the ruby chest": "Platformer",
+    "record of lodoss war -deedlit in wonder labyrinth-": "Metroidvania",
+    "red dead redemption": "Action Adventure",
+    "remnant: from the ashes": "Shooter",
+    "resident evil 4": "Survival Horror",
+    "return of the obra dinn": "Puzzle",
+    "rhell: warped worlds & troubled times": "Metroidvania",
+    "rogue legacy 2": "Action Platformer",
+    "rogue's tale": "RPG",
+    "rollers of the realm": "Pinball",
+    "ruffy and the riverside": "Platformer",
+    "salt and sanctuary": "Action RPG",
+    "sea of stars": "RPG",
+    "shadow complex remastered": "Metroidvania",
+    "shantae and the pirate's curse": "Metroidvania",
+    "shovel knight showdown": "Fighting",
+    "shovel knight: king of cards": "Action Platformer",
+    "shovel knight: plague of shadows": "Action Platformer",
+    "shovel knight: shovel of hope": "Action Platformer",
+    "shovel knight: specter of torment": "Action Platformer",
+    "silver pines": "Metroidvania",
+    "slay the spire": "Strategy",
+    "solateria": "Metroidvania",
+    "spelunky 2": "Platformer",
+    "spiritfarer": "Adventure",
+    "star of providence": "Shoot 'em up",
+    "star wars: battlefront classic collection": "Shooter",
+    "star wars: knights of the old republic": "RPG",
+    "stardew valley": "RPG",
+    "stray": "Adventure",
+    "streets of rage 4": "Beat 'em up",
+    "subnautica": "Adventure",
+    "sunset riders": "Run and Gun",
+    "super castlevania iv": "Action Platformer",
+    "super mario 3d world + bowser's fury": "Platformer",
+    "super mario galaxy": "Platformer",
+    "super mario galaxy 2": "Platformer",
+    "super mario odyssey": "Platformer",
+    "super mario party": "Mini-game",
+    "super mario party jamboree": "Mini-game",
+    "super smash bros. ultimate": "Fighting",
+    "the binding of isaac: afterbirth": "Action",
+    "the binding of isaac: afterbirth+": "Action",
+    "the darkside detective": "Adventure",
+    "the escapists 2": "Puzzle",
+    "the hex": "Adventure",
+    "the legend of zelda: breath of the wild": "Action Adventure",
+    "the legend of zelda: echoes of wisdom": "Action Adventure",
+    "the legend of zelda: skyward sword hd": "Action Adventure",
+    "the legend of zelda: tears of the kingdom": "Action Adventure",
+    "the legend of zelda: the minish cap": "Action Adventure",
+    "the ninja saviors: return of the warriors": "Beat 'em up",
+    "the quarry": "Survival Horror",
+    "the walking dead": "Adventure",
+    "the witness": "Puzzle",
+    "trine 3: the artifacts of power": "Puzzle Platformer",
+    "trine 4: the nightmare prince": "Puzzle Platformer",
+    "unepic": "Metroidvania",
+    "uno": "Mini-game",
+    "untitled goose game": "Puzzle",
+    "vernal edge": "Metroidvania",
+    "wargroove": "Strategy",
+    "warhammer: vermintide 2": "Action",
+    "warioware: touched!": "Mini-game",
+    "we love katamari reroll+ royal reverie": "Action",
+    "well dweller": "Metroidvania",
+    "while true: learn()": "Puzzle",
+    "wild guns reloaded": "Shooter",
+    "winter burrow": "Adventure",
+    "wonder boy: the dragon's trap": "Action Platformer",
+    "yoshi's crafted world": "Platformer"
   },
   "hltb": {
     "abathor|xbox series": {
@@ -1031,12 +1228,6 @@
       "Game Id": 30457,
       "Time to Beat": 6.25,
       "Score": 79
-    },
-    "shovel knight: shovel of hope|switch": {
-      "Year": 2025,
-      "Game Id": 152263,
-      "Time to Beat": "Unknown",
-      "Score": 95
     },
     "shovel knight: specter of torment|switch": {
       "Year": 2017,
@@ -1902,12 +2093,6 @@
       "Time to Beat": 1.25,
       "Score": 65
     },
-    "shovel knight: shovel of hope|steam": {
-      "Year": 2025,
-      "Game Id": 152263,
-      "Time to Beat": "Unknown",
-      "Score": 95
-    },
     "shovel knight: plague of shadows|steam": {
       "Year": 2015,
       "Game Id": 30457,
@@ -2021,6 +2206,556 @@
       "Game Id": 31136,
       "Time to Beat": 5.0,
       "Score": 83
+    },
+    "aeterna lucis|switch": {
+      "Year": 2026,
+      "Game Id": 132968,
+      "Time to Beat": 18.5,
+      "Score": 80
+    },
+    "aeterna lucis|xbox series": {
+      "Year": 2026,
+      "Game Id": 132968,
+      "Time to Beat": 18.5,
+      "Score": 80
+    },
+    "aeterna lucis|steam": {
+      "Year": 2026,
+      "Game Id": 132968,
+      "Time to Beat": 18.5,
+      "Score": 80
+    },
+    "akatori|xbox series": {
+      "Year": 2026,
+      "Game Id": 94105,
+      "Time to Beat": 3.25,
+      "Score": 69
+    },
+    "akatori|steam": {
+      "Year": 2026,
+      "Game Id": 94105,
+      "Time to Beat": 3.25,
+      "Score": 69
+    },
+    "bucky o'hare|nes": {
+      "Year": 1992,
+      "Game Id": 1363,
+      "Time to Beat": 3.0,
+      "Score": 71
+    },
+    "castlevania: belmont's curse|xbox series": {
+      "Year": 2026,
+      "Game Id": 181987,
+      "Time to Beat": 12.25,
+      "Score": 81
+    },
+    "castlevania: belmont's curse|switch": {
+      "Year": 2026,
+      "Game Id": 181987,
+      "Time to Beat": 12.25,
+      "Score": 81
+    },
+    "castlevania: belmont's curse|steam": {
+      "Year": 2026,
+      "Game Id": 181987,
+      "Time to Beat": 12.25,
+      "Score": 81
+    },
+    "dewdrop dynasty|steam": {
+      "Year": 2026,
+      "Game Id": 144797,
+      "Time to Beat": "Unknown",
+      "Score": "Unknown"
+    },
+    "divinum|steam": {
+      "Year": 2026,
+      "Game Id": 76610,
+      "Time to Beat": 5.0,
+      "Score": 74
+    },
+    "draco and the seven scales|steam": {
+      "Year": 2026,
+      "Game Id": 150702,
+      "Time to Beat": 7.0,
+      "Score": 95
+    },
+    "dragon quest 5|snes": {
+      "Year": 1992,
+      "Game Id": 2822,
+      "Time to Beat": 30.75,
+      "Score": 85
+    },
+    "dragon quest 6|nintendo ds": {
+      "Year": 1995,
+      "Game Id": 42137,
+      "Time to Beat": 40.25,
+      "Score": 76
+    },
+    "echo weaver|xbox series": {
+      "Year": 2026,
+      "Game Id": 146731,
+      "Time to Beat": 10.5,
+      "Score": 80
+    },
+    "echo weaver|switch": {
+      "Year": 2026,
+      "Game Id": 146731,
+      "Time to Beat": 10.5,
+      "Score": 80
+    },
+    "echo weaver|steam": {
+      "Year": 2026,
+      "Game Id": 146731,
+      "Time to Beat": 10.5,
+      "Score": 80
+    },
+    "fallen tear: the ascension|steam": {
+      "Year": 2026,
+      "Game Id": 130530,
+      "Time to Beat": 22.75,
+      "Score": 70
+    },
+    "fatal claw|xbox series": {
+      "Year": 2025,
+      "Game Id": 146895,
+      "Time to Beat": 9.0,
+      "Score": 84
+    },
+    "fatal claw|switch": {
+      "Year": 2025,
+      "Game Id": 146895,
+      "Time to Beat": 9.0,
+      "Score": 84
+    },
+    "fatal claw|steam": {
+      "Year": 2025,
+      "Game Id": 146895,
+      "Time to Beat": 9.0,
+      "Score": 84
+    },
+    "the legend of zelda: a link to the past|snes": {
+      "Year": 1991,
+      "Game Id": 10028,
+      "Time to Beat": 15.0,
+      "Score": 87
+    },
+    "well dweller|xbox series": {
+      "Year": 2026,
+      "Game Id": 172190,
+      "Time to Beat": 9.0,
+      "Score": 86
+    },
+    "well dweller|steam": {
+      "Year": 2026,
+      "Game Id": 172190,
+      "Time to Beat": 9.0,
+      "Score": 86
+    },
+    "grime ii|xbox series": {
+      "Year": 2026,
+      "Game Id": 134563,
+      "Time to Beat": 27.0,
+      "Score": 78
+    },
+    "grime ii|switch": {
+      "Year": 2026,
+      "Game Id": 134563,
+      "Time to Beat": 27.0,
+      "Score": 78
+    },
+    "grime ii|steam": {
+      "Year": 2026,
+      "Game Id": 134563,
+      "Time to Beat": 27.0,
+      "Score": 78
+    },
+    "kotama and academy citadel|steam": {
+      "Year": 2026,
+      "Game Id": 175867,
+      "Time to Beat": 9.0,
+      "Score": 80
+    },
+    "mio: memories in orbit|switch": {
+      "Year": 2026,
+      "Game Id": 152380,
+      "Time to Beat": 15.5,
+      "Score": 78
+    },
+    "mio: memories in orbit|xbox series": {
+      "Year": 2026,
+      "Game Id": 152380,
+      "Time to Beat": 15.5,
+      "Score": 78
+    },
+    "mio: memories in orbit|steam": {
+      "Year": 2026,
+      "Game Id": 152380,
+      "Time to Beat": 15.5,
+      "Score": 78
+    },
+    "never grave: the witch and the curse|xbox series": {
+      "Year": 2026,
+      "Game Id": 129428,
+      "Time to Beat": 9.75,
+      "Score": 73
+    },
+    "never grave: the witch and the curse|switch": {
+      "Year": 2026,
+      "Game Id": 129428,
+      "Time to Beat": 9.75,
+      "Score": 73
+    },
+    "never grave: the witch and the curse|steam": {
+      "Year": 2026,
+      "Game Id": 129428,
+      "Time to Beat": 9.75,
+      "Score": 73
+    },
+    "nocturnal 2|switch": {
+      "Year": 2026,
+      "Game Id": 153884,
+      "Time to Beat": 3.0,
+      "Score": 73
+    },
+    "nocturnal 2|steam": {
+      "Year": 2026,
+      "Game Id": 153884,
+      "Time to Beat": 3.0,
+      "Score": 73
+    },
+    "rhell: warped worlds & troubled times|steam": {
+      "Year": 2026,
+      "Game Id": 172191,
+      "Time to Beat": 10.0,
+      "Score": 96
+    },
+    "shovel knight: shovel of hope|switch": {
+      "Year": 2014,
+      "Game Id": 19512,
+      "Time to Beat": 6.75,
+      "Score": 84
+    },
+    "shovel knight: shovel of hope|steam": {
+      "Year": 2014,
+      "Game Id": 19512,
+      "Time to Beat": 6.75,
+      "Score": 84
+    },
+    "silver pines|xbox series": {
+      "Year": 2026,
+      "Game Id": 176162,
+      "Time to Beat": 12.25,
+      "Score": 85
+    },
+    "magical blush|steam": {
+      "Year": 2026,
+      "Game Id": 178901,
+      "Time to Beat": 14.25,
+      "Score": 55
+    },
+    "silver pines|switch": {
+      "Year": 2026,
+      "Game Id": 176162,
+      "Time to Beat": 12.25,
+      "Score": 85
+    },
+    "silver pines|steam": {
+      "Year": 2026,
+      "Game Id": 176162,
+      "Time to Beat": 12.25,
+      "Score": 85
+    },
+    "solateria|switch": {
+      "Year": 2026,
+      "Game Id": 171529,
+      "Time to Beat": 8.75,
+      "Score": 83
+    },
+    "solateria|steam": {
+      "Year": 2026,
+      "Game Id": 171529,
+      "Time to Beat": 8.75,
+      "Score": 83
+    },
+    "kaizou choujin shubibinman zero (shockman zero)|snes": {
+      "Year": 1994,
+      "Game Id": 31293,
+      "Time to Beat": 1.25,
+      "Score": 71
+    },
+    "bonk 3|turbografx-cd": {
+      "Year": 1993,
+      "Game Id": 1259,
+      "Time to Beat": 2.25,
+      "Score": 71
+    },
+    "landstalker|mega drive": {
+      "Year": 1992,
+      "Game Id": 5176,
+      "Time to Beat": 15.75,
+      "Score": 71
+    },
+    "nangoku shounen papuwa-kun|snes": {
+      "Year": 1994,
+      "Game Id": 116640,
+      "Time to Beat": "Unknown",
+      "Score": "Unknown"
+    },
+    "phantasy star iv|mega drive": {
+      "Year": 1993,
+      "Game Id": 7001,
+      "Time to Beat": 20.5,
+      "Score": 85
+    },
+    "pitfall ii|other": {
+      "Year": 1984,
+      "Game Id": 7074,
+      "Time to Beat": 0.75,
+      "Score": 74
+    },
+    "pokemon yellow|game boy": {
+      "Year": 1998,
+      "Game Id": 7182,
+      "Time to Beat": 27.0,
+      "Score": 81
+    },
+    "blaster master - blasting again|ps1": {
+      "Year": 2001,
+      "Game Id": 1138,
+      "Time to Beat": 9.5,
+      "Score": 65
+    },
+    "crusader of senty|mega drive": {
+      "Year": 1994,
+      "Game Id": 2059,
+      "Time to Beat": 8.25,
+      "Score": 74
+    },
+    "disney's hercules|ps1": {
+      "Year": 1997,
+      "Game Id": 2615,
+      "Time to Beat": 2.75,
+      "Score": 70
+    },
+    "for the frog the bell tolls|game boy": {
+      "Year": 1992,
+      "Game Id": 4915,
+      "Time to Beat": 6.25,
+      "Score": 76
+    },
+    "game boys wars|game boy": {
+      "Year": 1991,
+      "Game Id": 89032,
+      "Time to Beat": "Unknown",
+      "Score": "Unknown"
+    },
+    "ganbare goemon 2: kittonretsu shogun magguinesu|snes": {
+      "Year": 1993,
+      "Game Id": 31269,
+      "Time to Beat": 4.0,
+      "Score": 80
+    },
+    "marvel super heroes in war of the gems|snes": {
+      "Year": 1996,
+      "Game Id": 5686,
+      "Time to Beat": 2.0,
+      "Score": 74
+    },
+    "master of darkness|master system": {
+      "Year": 1992,
+      "Game Id": 5721,
+      "Time to Beat": 1.5,
+      "Score": 72
+    },
+    "recca (summer carnival '92)|nes": {
+      "Year": 1992,
+      "Game Id": 18043,
+      "Time to Beat": 0.5,
+      "Score": 68
+    },
+    "the lion king|snes": {
+      "Year": 1994,
+      "Game Id": 10051,
+      "Time to Beat": 2.25,
+      "Score": 67
+    },
+    "valis|turbografx-cd": {
+      "Year": 1986,
+      "Game Id": 10875,
+      "Time to Beat": 1.25,
+      "Score": 67
+    },
+    "we love katamari reroll+ royal reverie|xbox series": {
+      "Year": 2023,
+      "Game Id": 124026,
+      "Time to Beat": 5.0,
+      "Score": 80
+    },
+    "ys iv|pc engine": {
+      "Year": 1993,
+      "Game Id": 11465,
+      "Time to Beat": 10.5,
+      "Score": 83
+    },
+    "tactics ogre|game boy advance": {
+      "Year": 2001,
+      "Game Id": 9562,
+      "Time to Beat": 29.75,
+      "Score": 78
+    },
+    "ãšltima runes of virtues|game boy": {
+      "Year": 1991,
+      "Game Id": 10773,
+      "Time to Beat": 8.0,
+      "Score": 52
+    },
+    "sparkster|snes": {
+      "Year": 1994,
+      "Game Id": 8887,
+      "Time to Beat": 1.25,
+      "Score": 70
+    }
+  },
+  "miss": {
+    "arcade archives vs. super mario bros.|switch": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "cecilia|steam": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "crypt sweeper|game boy advance": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "diablo 1-2|pc": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "final fantasy 7-9|ps1": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "heroes of might and magic ii-iii|pc": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "indestru tank|game boy": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "jurassic park: survival|xbox series": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "king colossus|mega drive": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "kyuutenkai fantasic|sega saturn": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "lady sword|pc engine": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "mariomon|game boy advance": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "monomon|steam": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "night of the zombie handheld videogame console snatchers|game boy color": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "porklike|game boy color": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "powerslave/exhumed|other": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "rc stunt copter|ps1": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "sam mallard|game boy color": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "simcity 1-3|pc": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "twinsen's adventure / odyssey|dos": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "ys|pc engine": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "soul void redux|game boy color": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "skelost|game boy color": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "super dodgeball|pc engine": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "super dodgeball|neo geo": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "super mario land trilogy|game boy": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "super ninjakun|snes": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
+    },
+    "taekwondo|snes": {
+      "count": 1,
+      "first": "2026-12-09",
+      "last": "2026-12-09"
     }
   }
 }
